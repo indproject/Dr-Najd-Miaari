@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Najd Miaari - Medical Portfolio</title>
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Jost:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --- ПЕРЕМЕННЫЕ --- */
+    :root {
+      --ivory: #F0EAE3;
+      --white: #FFFFFF;
+      --dusty-blue: #8299AC;
+      --burgundy: #783F4B;
+      --charcoal: #30383D;
+    }
+
+    /* --- СБРОС И БАЗА --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      line-height: 1.6;
+      transition: background 0.3s ease;
+    }
+
+    /* --- ЯЗЫКОВЫЕ ШРИФТЫ --- */
+    h1, h2, h3, .section-header, .card-header, .hero-title {
+      font-family: 'El Messiri', sans-serif;
+    }
+    
+    [dir="rtl"] body, 
+    [dir="rtl"] .profile-text, 
+    [dir="rtl"] .card-body p,
+    [dir="rtl"] .contact-text {
+      font-family: 'Calibri', sans-serif;
+    }
+    [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, 
+    [dir="rtl"] .section-header, [dir="rtl"] .card-header, [dir="rtl"] .hero-title {
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* --- УПРАВЛЕНИЕ ЯЗЫКОМ (Исправлено) --- */
+    .hidden { display: none !important; }
+
+    /* --- КНОПКИ --- */
+    .btn, .hero-btn, .contact-link, .lang-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--burgundy);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 25px;
+      font-size: 14px;
+      font-family: 'El Messiri', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-align: center;
+    }
+    .btn:hover, .hero-btn:hover, .contact-link:hover, .lang-btn:hover {
+      background: #6d3542;
+      transform: translateY(-2px);
+    }
+
+    /* --- ШАПКА --- */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 20px 0;
+      background: rgba(240, 234, 227, 0.9);
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--burgundy);
+      text-decoration: none;
+      font-family: 'El Messiri', 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
+    .hero-section {
+      padding: 120px 20px 60px;
+    }
+    .hero-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+    .hero-img {
+      flex: 1;
+      max-width: 450px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .hero-title {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      line-height: 1.2;
+      color: var(--burgundy);
+    }
+    .hero-subheading {
+      font-size: 20px;
+      color: var(--dusty-blue);
+      margin-bottom: 25px;
+      font-weight: 500;
+    }
+    .hero-text p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    /* --- ОБЩИЕ СЕКЦИИ --- */
+    .section { padding: 60px 20px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .bg-white { background: var(--white); }
+    .bg-ivory { background: var(--ivory); }
+
+    .section-header {
+      font-size: 28px;
+      margin-bottom: 40px;
+      padding-bottom: 15px;
+      border-bottom: 4px solid var(--dusty-blue);
+      display: inline-block;
+      color: var(--burgundy);
+    }
+
+    /* --- СЕТКИ --- */
+    .services-grid, .credentials-grid, .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .credentials-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    /* --- КАРТОЧКИ --- */
+    .service-card, .credential-card, .cert-card {
+      background: var(--white);
+      padding: 30px 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .service-card:hover, .credential-card:hover, .cert-card:hover { 
+        transform: translateY(-4px); 
+    }
+
+    .card-header {
+      font-size: 20px;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* --- ДОКУМЕНТЫ --- */
+    .credential-card, .cert-card { text-align: center; }
+    
+    .credential-card img, .cert-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background: #f9f9f9;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+    .caption { font-size: 14px; font-weight: 500; }
+
+    /* --- КОНТАКТЫ --- */
+    .contact-content { text-align: center; max-width: 600px; margin: 0 auto; }
+    .contact-content p { font-size: 16px; margin-bottom: 25px; }
+
+    /* --- ПОДВАЛ --- */
+    footer {
+      padding: 40px 20px;
+      background: var(--dusty-blue);
+      color: var(--white);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* --- ЛАЙТБОКС --- */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-img { max-width: 90%; max-height: 80%; border-radius: 10px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: var(--white);
+      font-size: 40px;
+      cursor: pointer;
+      font-family: sans-serif;
+    }
+
+    /* --- АДАПТИВ --- */
+    @media (max-width: 768px) {
+      .hero-container { flex-direction: column; text-align: center; padding-top: 40px; }
+      .hero-img { max-width: 100%; }
+      .hero-title { font-size: 32px; }
+      .lightbox-close { right: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ШАПКА -->
+  <header>
+    <div class="header-container">
+      <a href="#" class="logo">Dr. Najd Miaari</a>
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">AR | EN</button>
+    </div>
+  </header>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-text">
+        <h1 class="hero-title lang-en">Dr. Najd Miaari</h1>
+        <h1 class="hero-title lang-ar hidden">د. نجد الميعاري</h1>
+        
+        <p class="hero-subheading lang-en">Official Medical Doctor | General Doctor</p>
+        <p class="hero-subheading lang-ar hidden">طبيب صحة عامة | طبيب عام</p>
+        
+        <p class="lang-en"><strong>Apostille No. 855626</strong></p>
+        <p class="lang-ar hidden"><strong>أبوستيل رقم 855626</strong></p>
+        
+        <p class="lang-en">Certified Specialist with International Recognition</p>
+        <p class="lang-ar hidden">أخصائي معتمد بموجب شهادات دولية</p>
+        
+        <a href="https://wa.me/96179099706?text=Hello%20Dr.%20Najd,%20I%20would%20like%20to%20book%20an%20appointment." class="hero-btn lang-en" style="margin-top: 20px;">Write to WhatsApp</a>
+        <a href="https://wa.me/96179099706?text=Hello%20Dr.%20Najd,%20I%20would%20like%20to%20book%20an%20appointment." class="hero-btn lang-ar hidden" style="margin-top: 20px;">تواصل عبر واتساب</a>
+      </div>
+      
+      <img src="MAIN_PHOTO.jpg" alt="Dr. Najd Miaari" class="hero-img">
+    </div>
+  </section>
+
+  <!-- БЛОК 1: ПРОФИЛЬ -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="section-header lang-en">PROFESSIONAL PROFILE</div>
+      <div class="section-header lang-ar hidden">الملف المهني</div>
+      
+      <p class="lang-en profile-text" style="font-size: 16px; line-height: 1.8;">Dedicated General Doctor holding a Specialist Diploma in General Medicine with an Apostille for international recognition. I combine evidence-based medical protocols with a patient-centered approach, offering comprehensive care across general medicine, pediatrics, and internal diseases. I am fully certified by the American Heart Association (AHA) in advanced cardiovascular and pediatric life support, ensuring the highest safety standards.</p>
+      
+      <p class="lang-ar hidden profile-text" style="font-size: 16px; line-height: 1.8;">طبيب عام متخصص، حاصل على دبلوم اختصاصي في الطب العام مع تصديق (أبوستيل) للاعتراف الدولي. أجمع بين البروتوكولات الطبية القائمة على الأدلة والنهج الذي يركز على المريض، وأقدم رعاية شاملة تشمل الطب العام وطب الأطفال والأمراض الداخلية. أنا معتمد بالكامل من جمعية القلب الأمريكية (AHA) في دعم الحياة القلبي الوعائي المتقدم ودعم حياة الأطفال، مما يضمن أعلى معايير السلامة.</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: УСЛУГИ -->
+  <section class="section bg-ivory">
+    <div class="section-inner">
+      <div class="section-header lang-en">MEDICAL SERVICES</div>
+      <div class="section-header lang-ar hidden">الخدمات الطبية</div>
+      
+      <div class="services-grid">
+        <!-- Английские карточки -->
+        <div class="service-card lang-en">
+          <div class="card-header">🏥 General Medicine</div>
+          <p>Comprehensive primary care and health assessments.</p>
+        </div>
+        <div class="service-card lang-en">
+          <div class="card-header">👨‍🍼 Pediatrics</div>
+          <p>Medical care for infants, children, and adolescents.</p>
+        </div>
+        <div class="service-card lang-en">
+          <div class="card-header">🏥 Internal Diseases</div>
+          <p>Diagnosis and management of adult internal conditions.</p>
+        </div>
+        <div class="service-card lang-en">
+          <div class="card-header">📡 Diagnostic Ultrasound</div>
+          <p>Comprehensive ultrasound imaging for various organs.</p>
+        </div>
+        <div class="service-card lang-en">
+          <div class="card-header">❤️ Electrocardiography (ECG)</div>
+          <p>Heart rhythm and electrical activity testing.</p>
+        </div>
+        <div class="service-card lang-en">
+          <div class="card-header">🔪 Minor Surgeries</div>
+          <p>Outpatient procedures.</p>
+        </div>
+
+        <!-- Арабские карточки -->
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">🏥 الصحة العامة</div>
+          <p>رعاية أولية شاملة وتقييمات صحية.</p>
+        </div>
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">👨‍🍼 طب الأطفال</div>
+          <p>رعاية طبية للرضع والأطفال والمراهقين.</p>
+        </div>
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">🏥 الأمراض الداخلية</div>
+          <p>تشخيص وإدارة الأمراض الباطنية للبالغين.</p>
+        </div>
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">📡 التصوير بالموجات فوق الصوتية</div>
+          <p>تصوير شامل بالأشعة فوق الصوتية لمختلف الأعضاء.</p>
+        </div>
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">❤️ تخطيط القلب</div>
+          <p>فحص نظم القلب والنشاط الكهربائي.</p>
+        </div>
+        <div class="service-card lang-ar hidden">
+          <div class="card-header">🔪 العمليات الصغرى</div>
+          <p>إجراءات العيادات الخارجية.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 3: ДОКУМЕНТЫ -->
+  <section class="section bg-white">
+    <div class="section-inner">
+      <div class="section-header lang-en">ACADEMIC & PROFESSIONAL CREDENTIALS</div>
+      <div class="section-header lang-ar hidden">المؤهلات والشهادات الأكاديمية والمهنية</div>
+      
+      <div class="credentials-grid">
+        <!-- Английские документы -->
+        <div class="credential-card lang-en">
+          <img src="DIPLOMA.jpg" onclick="openModal(this.src)">
+          <div class="caption">Specialist Diploma in General Medicine (Medical Doctor)</div>
+        </div>
+        <div class="credential-card lang-en">
+          <img src="TRANSLATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">Official English Translation of the Diploma</div>
+        </div>
+        <div class="credential-card lang-en">
+          <img src="APOSTILLE.jpg" onclick="openModal(this.src)">
+          <div class="caption">Apostille No. 855626 (International Recognition)</div>
+        </div>
+        <div class="credential-card lang-en">
+          <img src="LEGALIZATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">Consular Legalization (Ministry of Foreign Affairs & Lebanese Embassy)</div>
+        </div>
+        <div class="credential-card lang-en">
+          <img src="ACCREDITATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">Specialist Accreditation (License to Practice Medicine)</div>
+        </div>
+
+        <!-- Арабские документы -->
+        <div class="credential-card lang-ar hidden">
+          <img src="DIPLOMA.jpg" onclick="openModal(this.src)">
+          <div class="caption">دبلوم اختصاصي في الطب العام (طبيب)</div>
+        </div>
+        <div class="credential-card lang-ar hidden">
+          <img src="TRANSLATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">الترجمة الإنجليزية الرسمية للدبلوم</div>
+        </div>
+        <div class="credential-card lang-ar hidden">
+          <img src="APOSTILLE.jpg" onclick="openModal(this.src)">
+          <div class="caption">أبوستيل رقم 855626 (الاعتراف الدولي)</div>
+        </div>
+        <div class="credential-card lang-ar hidden">
+          <img src="LEGALIZATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">التصديق القنصلي (وزارة الخارجية والسفارة اللبنانية)</div>
+        </div>
+        <div class="credential-card lang-ar hidden">
+          <img src="ACCREDITATION.jpg" onclick="openModal(this.src)">
+          <div class="caption">اعتماد الأخصائي (ترخيص ممارسة الطب)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 4: СЕРТИФИКАТЫ -->
+  <section class="section bg-ivory">
+    <div class="section-inner">
+      <div class="section-header lang-en">INTERNATIONAL CERTIFICATIONS</div>
+      <div class="section-header lang-ar hidden">الشهادات الدولية</div>
+      
+      <div class="certs-grid">
+        <!-- Английские сертификаты -->
+        <div class="cert-card lang-en">
+          <img src="ACLS_CERT.jpg" onclick="openModal(this.src)">
+          <div class="caption">Advanced Cardiovascular Life Support (ACLS) Provider — American Heart Association (Valid until: Sep 2028)</div>
+        </div>
+        <div class="cert-card lang-en">
+          <img src="PALS_CERT.jpg" onclick="openModal(this.src)">
+          <div class="caption">Pediatric Advanced Life Support (PALS) Provider — American Heart Association (Valid until: Sep 2028)</div>
+        </div>
+
+        <!-- Арабские сертификаты -->
+        <div class="cert-card lang-ar hidden">
+          <img src="ACLS_CERT.jpg" onclick="openModal(this.src)">
+          <div class="caption">دعم الحياة القلبية الوعائية المتقدم (ACLS) — جمعية القلب الأمريكية (صالح حتى: سبتمبر 2028)</div>
+        </div>
+        <div class="cert-card lang-ar hidden">
+          <img src="PALS_CERT.jpg" onclick="openModal(this.src)">
+          <div class="caption">دعم الحياة المتقدم للأطفال (PALS) — جمعية القلب الأمريكية (صالح حتى: سبتمبر 2028)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 5: КОНТАКТЫ -->
+  <section class="section bg-white">
+    <div class="section-inner contact-content">
+      <div class="lang-en">
+        <p>For appointments and medical consultations, please contact me via WhatsApp.</p>
+        <a href="https://wa.me/96179099706?text=Hello%20Dr.%20Najd,%20I%20would%20like%20to%20book%20an%20appointment." class="contact-link">Book an Appointment</a>
+      </div>
+      <div class="lang-ar hidden">
+        <p>للمواعيد والاستشارات الطبية، يرجى التواصل معي عبر واتساب.</p>
+        <a href="https://wa.me/96179099706?text=Hello%20Dr.%20Najd,%20I%20would%20like%20to%20book%20an%20appointment." class="contact-link">احجز موعدًا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ -->
+  <footer>
+    <div class="lang-en">© 2026 Dr. Najd Miaari. All rights reserved.</div>
+    <div class="lang-ar hidden">© 2026 د. نجد الميعاري. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО (ЛАЙТБОКС) -->
+  <div class="lightbox" id="lightbox" onclick="closeModal(event)">
+    <span class="lightbox-close" onclick="closeModal(event)">&times;</span>
+    <img class="lightbox-img" id="lightboxImg" src="">
+  </div>
+
+  <script>
+    // Переключение языка
+    function toggleLanguage() {
+      const html = document.documentElement;
+      const btn = document.getElementById('langToggle');
+      
+      const enElements = document.querySelectorAll('.lang-en');
+      const arElements = document.querySelectorAll('.lang-ar');
+
+      if (html.getAttribute('dir') === 'ltr') {
+        // Включаем арабский
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+        btn.textContent = 'EN | AR';
+        
+        enElements.forEach(el => el.classList.add('hidden'));
+        arElements.forEach(el => el.classList.remove('hidden'));
+      } else {
+        // Включаем английский
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+        btn.textContent = 'AR | EN';
+        
+        arElements.forEach(el => el.classList.add('hidden'));
+        enElements.forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    // Лайтбокс для картинок
+    function openModal(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeModal(event) {
+      if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
